@@ -1,8 +1,7 @@
 name: Validate data integrity
 
-# Guards the invariants the codebase audit found unprotected: word counts,
-# image references, and doc/data consistency. Runs on every push and PR that
-# touches the data, the docs that quote counts, or the validator itself.
+# Guards dataset invariants: JSON schema, unique IDs, image references,
+# doc/data count parity, and original example-sentence fingerprint checks.
 on:
   push:
     branches: [main, dev]
@@ -33,26 +32,28 @@ on:
       - ".github/workflows/validate-data.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
-
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: "3.x"
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
 
       - name: Validate wordlist data integrity
-        # Validates JSON, schema, unique ids, image references (exist + no
-        # duplicates), and doc/data count consistency.
         run: python scripts/validate_data.py
 
-      - name: Guard example-sentence originality (copyright)
-        # Hard-fails if any example_de reproduces a verbatim (>=7-word) sentence
-        # from the copyrighted Goethe/Hueber/telc/OeSD Wortliste. The source PDFs
-        # are git-ignored, so CI checks against a committed, non-copyrighted
-        # fingerprint (salted hashes of the official 6-word shingles). Regenerate
-        # locally with: python scripts/check_example_originality.py --build-fingerprint
-        # scripts/originality_fingerprint.json
+      - name: Guard example-sentence originality
         run: python scripts/check_example_originality.py --fingerprint scripts/originality_fingerprint.json

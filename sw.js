@@ -8,7 +8,7 @@
 // handled independently by WORDLIST_CACHE_VERSION in app.js, which is appended as a
 // ?v= query param so cache-first DATA_CACHE entries are bypassed on a data change —
 // so a data-only update does NOT require bumping CACHE_VERSION, and vice versa.
-const CACHE_VERSION = 'v7.7.1'; // v7.7.1: drop the stale "under development" tag on the B1 level option (B1 is 100% complete) — shell bump so the precached index.html refreshes for returning users. v7.7.0: fix custom-card "Add to Deck" validation (word/meaning schema); purge old DATA_CACHE so the 10 regenerated/flipped illustrations (9 B1+A1 + 1 A2 "der Weg", same paths, new bytes) refresh for returning users
+const CACHE_VERSION = 'v7.7.2'; // v7.7.2: replace FormSubmit feedback relay with pre-filled GitHub Issue draft (CSP connect-src strictly 'self') and fix -innen noun lemmatization. v7.7.1: drop stale "under development" tag on B1. v7.7.0: custom-card fix + refreshed illustrations.
 const STATIC_CACHE = `deutschsphere-static-${CACHE_VERSION}`;
 const DATA_CACHE = `deutschsphere-data-${CACHE_VERSION}`;
 
@@ -78,8 +78,8 @@ self.addEventListener('fetch', (event) => {
   // Skip non-GET requests
   if (event.request.method !== 'GET') return;
 
-  // Skip cross-origin requests entirely — everything the app loads is self-hosted
-  // (the only cross-origin call is the FormSubmit feedback POST, non-GET anyway).
+  // Skip cross-origin requests entirely: all runtime assets are self-hosted,
+  // and feedback opens a GitHub Issue draft in a new tab (zero third-party fetch calls).
   // Let the browser handle any stray cross-origin GET natively, uncached.
   if (url.origin !== location.origin) return;
 

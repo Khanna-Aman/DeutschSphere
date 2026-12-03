@@ -29,8 +29,8 @@ Outputs:
 CLIP is reliable on concrete nouns and weak on abstractions, so this is a
 high-precision FLAG-FOR-REVIEW tool, not an oracle. Final call is human.
 
-Run with the dedicated D: venv that has torch+transformers+imagehash:
-  D:\\deutschsphere-imgverify\\venv\\Scripts\\python.exe scripts/check_image_word_clip.py
+Run in a Python virtual environment with torch, transformers, Pillow, and imagehash:
+  python3 scripts/check_image_word_clip.py
 Usage:
   ... check_image_word_clip.py --level a1
   ... check_image_word_clip.py                 # all levels
@@ -38,8 +38,6 @@ Usage:
   ... check_image_word_clip.py --report out.json --html review.html
 """
 import os
-# Keep the model cache on D: (created by the setup step); harmless if absent.
-os.environ.setdefault("HF_HOME", r"D:\deutschsphere-imgverify\hf_cache")
 
 import re
 import sys
@@ -294,8 +292,8 @@ def main():
         import imagehash
         from transformers import CLIPModel, CLIPProcessor
     except Exception as e:
-        print(f"[skip] ML deps unavailable ({e!s}). Use the D: venv: "
-              f"D:\\deutschsphere-imgverify\\venv\\Scripts\\python.exe")
+        print(f"[skip] ML deps unavailable ({e!s}). Install torch, transformers, "
+              f"Pillow, and imagehash in a virtual environment to run this check.")
         return 0
 
     levels = [args.level] if args.level else LEVELS

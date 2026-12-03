@@ -1,9 +1,8 @@
 name: quality
 
-# Accessibility / best-practices / SEO / performance gate.
-# Runs Lighthouse (which uses axe-core for accessibility) against the static
-# site on every push to main/dev and every PR. a11y/best-practices/seo are
-# hard gates; performance is advisory (see lighthouserc.json for why).
+# Accessibility, best-practices, SEO, and performance gate.
+# Runs Lighthouse CI against the static site on every push to main/dev and PR.
+# Accessibility, best-practices, and SEO are hard gates; performance is advisory.
 
 on:
   push:
@@ -14,18 +13,25 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"
 
       - name: Run Lighthouse CI
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true

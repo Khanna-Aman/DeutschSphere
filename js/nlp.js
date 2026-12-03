@@ -9,8 +9,8 @@ const STOPWORDS = new Set([
   'seinen', 'ihre', 'ihrer', 'ihren', 'dann', 'kann', 'können', 'mehr', 'mich', 'mir', 
   'dir', 'dich', 'uns', 'euch', 'ihnen', 'bis', 'alle', 'alles', 'dies', 'diese', 'dieser', 
   'dieses', 'vom', 'am', 'vor', 'aber', 'wieder', 'habe', 'hast', 'bin', 'bist', 'warst', 
-  'waren', 'warst', 'ja', 'nein', 'doch', 'schon', 'mal', 'sehr', 'hier', 'dort', 'jetzt',
-  'dazu', 'damit', 'darauf', 'darin', 'darüber', 'davon', 'mich', 'dich', 'uns', 'euch', 'ob', 'weil'
+  'waren', 'ja', 'nein', 'doch', 'schon', 'mal', 'sehr', 'hier', 'dort', 'jetzt',
+  'dazu', 'damit', 'darauf', 'darin', 'darüber', 'davon', 'ob', 'weil'
 ]);
 
 /**
@@ -42,6 +42,11 @@ function lemmatizeNoun(word) {
   
   let w = word;
   
+  // Feminine occupation/role plurals ending in '-innen' (e.g. Lehrerinnen -> Lehrerin)
+  if (w.endsWith('innen') && w.length > 6) {
+    return w.slice(0, -3);
+  }
+
   // Handle feminine plurals and dative plurals ending in 'en' or 'n'
   if (w.endsWith('en') && w.length > 4) {
     const withoutN = w.slice(0, -1);
@@ -54,8 +59,7 @@ function lemmatizeNoun(word) {
     return w.slice(0, -2);
   }
   
-  if (w.endsWith('nen') && w.length > 5) return w.slice(0, -1);
-  if (w.endsWith('se') && w.length > 4) return w.slice(0, -1); // Autos -> Auto
+  if (w.endsWith('se') && w.length > 4) return w.slice(0, -1); // Kurse -> Kurs, Preise -> Preis
   
   // Strip 'n' from plural words ending in 'rn' or 'ln' (e.g. Gabeln -> Gabel, Fehlern -> Fehler)
   if ((w.endsWith('rn') || w.endsWith('ln')) && w.length > 4) {
@@ -221,8 +225,8 @@ export function predictGender(noun) {
  * Can use a provided knownDictionary (Array of cards) to boost accuracy via local lookup.
  */
 export function analyzeText(text, knownDictionary = [], learnedSet = new Set()) {
-  // Unicode-aware word boundary matching for German (including Umlauts)
-  const rawWords = text.match(/\b[\p{L}\p{M}]+\b/gu) || [];
+  // Unicode letter sequence matching for German (avoids ASCII-only \b splitting umlaut-initial words like "über" or "Übung")
+  const rawWords = text.match(/[\p{L}\p{M}]+/gu) || [];
   
   // Build a fast lookup map for known words to bypass algorithmic guessing
   const dictMap = new Map();

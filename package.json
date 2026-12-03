@@ -9,8 +9,8 @@
     "build:css:index": "npx esbuild@0.28.1 index.src.css --minify --outfile=index.css",
     "build:icons": "python scripts/subset_fontawesome.py",
     "check": "node scripts/check_syntax.mjs",
-    "lint": "eslint app.js sw.js \"js/**/*.js\"",
-    "test": "node --test tests/fsrs.test.mjs tests/nlp.test.mjs",
+    "lint": "eslint app.js sw.js \"js/**/*.js\" --max-warnings 0",
+    "test": "node --test tests/fsrs.test.mjs tests/nlp.test.mjs tests/hygiene.test.mjs",
     "test:e2e": "python tests/smoke_e2e.py",
     "audit:lighthouse": "lhci autorun"
   },

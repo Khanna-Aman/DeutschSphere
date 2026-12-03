@@ -10,8 +10,9 @@ DeutschSphere is a **fully client-side, static Progressive Web App**. It has:
   icons are self-hosted; see [PRIVACY.md](PRIVACY.md)).
 
 All learning data stays in the user's own browser (`localStorage` + IndexedDB). The
-only optional outbound request is the feedback form, sent to a third-party form
-relay **only** when a user explicitly submits it.
+in-app feedback modal opens a pre-filled GitHub Issue draft in a new tab rather than
+calling any third-party relay, allowing the CSP `connect-src` directive to stay strictly
+`'self'`.
 
 Because there is no server and no user data leaves the device, the realistic
 security surface is limited to the client bundle itself — e.g. a cross-site
@@ -33,8 +34,8 @@ prioritized over features.
 
 ## What is *not* a vulnerability
 
-- The feedback form posting to a third-party relay (documented, opt-in, no personal
-  data beyond what the user types).
+- The feedback modal opening a pre-filled GitHub Issue URL in a new tab (opt-in,
+  client-side navigation only; nothing is submitted unless the user posts on GitHub).
 - The browser `SpeechRecognition` (Web Speech API) sending audio to the browser
   vendor's service during pronunciation practice — this is a browser behavior,
   disclosed under [PRIVACY.md → Pronunciation & microphone](PRIVACY.md#pronunciation--microphone),

@@ -1081,7 +1081,7 @@ export function initFeedbackModal() {
   }
 
   if (form) {
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = anonCheck && anonCheck.checked ? 'Anonymous' : (nameInput ? nameInput.value.trim() || 'Anonymous' : 'Anonymous');
       const category = document.getElementById('feedback-category')?.value || 'General Feedback';
@@ -1089,49 +1089,61 @@ export function initFeedbackModal() {
 
       if (!message) return;
 
+      const labelMap = {
+        'Bug Report': 'bug',
+        'Feature Request': 'enhancement',
+        'General Feedback': 'feedback'
+      };
+      const title = `[${category}] ${message.slice(0, 72).replace(/\s+/g, ' ')}`;
+      const body = [
+        `**Category:** ${category}`,
+        `**Submitted by:** ${name}`,
+        '',
+        message
+      ].join('\n');
+      const params = new URLSearchParams({
+        title,
+        body,
+        labels: labelMap[category] || 'feedback'
+      });
+      const issueUrl = `https://github.com/Khanna-Aman/DeutschSphere/issues/new?${params.toString()}`;
+
       if (submitBtn) submitBtn.disabled = true;
-      if (submitText) submitText.textContent = 'Sending...';
+      if (submitText) submitText.textContent = 'Opening...';
 
-      try {
-        const response = await fetch('https://formsubmit.co/ajax/2002aman.khanna@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            name: name,
-            category: category,
-            message: message,
-            _subject: `[DeutschSphere Feedback] ${category} from ${name}`,
-            _template: 'table'
-          })
-        });
+      const popup = window.open(issueUrl, '_blank', 'noopener,noreferrer');
 
-        if (response.ok) {
-          if (statusMsg) {
-            statusMsg.className = 'text-xs font-semibold text-center text-emerald-400 mt-2';
-            statusMsg.textContent = '✓ Thank you! Your feedback has been sent to the developer.';
-            statusMsg.classList.remove('hidden');
-          }
-          form.reset();
-          if (anonCheck) anonCheck.checked = false;
-          if (nameInput) nameInput.disabled = false;
-          setTimeout(() => {
-            closeFeedbackModal();
-          }, 2200);
+      if (statusMsg) {
+        statusMsg.textContent = '';
+        statusMsg.className = 'text-xs font-semibold text-center text-emerald-400 mt-2';
+        if (popup) {
+          statusMsg.textContent = 'Opened a pre-filled GitHub Issue draft in a new tab.';
         } else {
-          throw new Error('Network error');
+          const fallbackLink = document.createElement('a');
+          fallbackLink.href = issueUrl;
+          fallbackLink.target = '_blank';
+          fallbackLink.rel = 'noopener noreferrer';
+          fallbackLink.className = 'underline text-indigo-400 hover:text-indigo-300';
+          fallbackLink.textContent = 'Open pre-filled GitHub Issue draft';
+          statusMsg.append('Popup blocked. Click here: ', fallbackLink);
         }
-      } catch {
-        if (statusMsg) {
-          statusMsg.className = 'text-xs font-semibold text-center text-rose-400 mt-2';
-          statusMsg.textContent = '✕ Error sending feedback. Please try again.';
-          statusMsg.classList.remove('hidden');
-        }
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitText) submitText.textContent = 'Send Feedback';
+        statusMsg.classList.remove('hidden');
+      }
+
+      form.reset();
+      if (anonCheck) anonCheck.checked = false;
+      if (nameInput) {
+        nameInput.disabled = false;
+        nameInput.placeholder = 'Enter your name...';
+        nameInput.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitText) submitText.textContent = 'Open GitHub Issue';
+
+      if (popup) {
+        setTimeout(() => {
+          closeFeedbackModal();
+        }, 1800);
       }
     });
   }

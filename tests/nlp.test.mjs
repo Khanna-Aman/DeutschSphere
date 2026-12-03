@@ -104,3 +104,44 @@ test('analyzeText is safe on empty and punctuation-only input', () => {
   assert.deepEqual(analyzeText('', []), []);
   assert.deepEqual(analyzeText('!!! ... ,,,', []), []);
 });
+
+test('analyzeText lemmatizes -innen feminine plurals without regressing -nen nouns', () => {
+  const lemmaOf = (w) => analyzeText(w, [])[0]?.lemma;
+  assert.equal(lemmaOf('Lehrerinnen'), 'Lehrerin');
+  assert.equal(lemmaOf('Kellnerinnen'), 'Kellnerin');
+  assert.equal(lemmaOf('Freundinnen'), 'Freundin');
+  assert.equal(lemmaOf('Personen'), 'Person');
+  assert.equal(lemmaOf('Bananen'), 'Banane');
+});
+
+test('koelnerPhonetik handles umlauts, eszett, digraphs, and empty inputs', () => {
+  assert.equal(koelnerPhonetik(''), '');
+  assert.equal(koelnerPhonetik('12345'), '');
+  assert.equal(koelnerPhonetik('Straße'), '8278');
+  assert.equal(koelnerPhonetik('Breslau'), '1785');
+  assert.equal(koelnerPhonetik('Wikipedia'), '3412');
+  assert.equal(koelnerPhonetik('Photographie'), '32473');
+});
+
+test('getPhoneticSimilarity returns 0 for empty input and stays bounded in [0, 100]', () => {
+  assert.equal(getPhoneticSimilarity('', 'Haus'), 0);
+  assert.equal(getPhoneticSimilarity('Haus', ''), 0);
+  const score = getPhoneticSimilarity('Mutter', 'Butter');
+  assert.ok(score >= 0 && score <= 100, `score ${score} out of [0, 100]`);
+});
+
+test('analyzeText preserves umlaut-initial German words and stopwords', () => {
+  const result = analyzeText('Über die Übung und Öffnungszeit sprechen Ärztinnen.', []);
+  const lemmas = result.map((r) => r.lemma);
+  assert.ok(lemmas.includes('Übung'), `expected Übung in ${JSON.stringify(lemmas)}`);
+  assert.ok(lemmas.includes('Öffnungszeit'), `expected Öffnungszeit in ${JSON.stringify(lemmas)}`);
+  assert.ok(lemmas.includes('Ärztin'), `expected Ärztin in ${JSON.stringify(lemmas)}`);
+  assert.ok(!lemmas.some((l) => l.toLowerCase().startsWith('ber')), `stopword "Über" must not split into "ber": ${JSON.stringify(lemmas)}`);
+});
+
+test('getSuffixRule skips non-noun word classes when specified', () => {
+  assert.equal(getSuffixRule('Zeitung', 'Verb'), null);
+  assert.equal(getSuffixRule('Zeitung', 'Adjektiv'), null);
+  assert.equal(getSuffixRule('Zeitung', 'Nomen')?.gender, 'die');
+  assert.equal(getSuffixRule('Kellnerin', 'Noun')?.gender, 'die');
+});

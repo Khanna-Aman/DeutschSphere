@@ -136,3 +136,40 @@ test('migrateLeitnerCard maps boxes to sensible FSRS states', () => {
   assert.equal(mastered.state, State.Review);
   assert.ok(mastered.stability >= 15);
 });
+
+test('Review state recall stability respects Hard < Good < Easy ordering', () => {
+  const srs = new FSRS();
+  const base = srs.reviewCard(srs.createCard(T0), Rating.Easy, T0); // State.Review
+  const reviewAt = T0 + 5 * DAY;
+  const hard = srs.reviewCard(base, Rating.Hard, reviewAt);
+  const good = srs.reviewCard(base, Rating.Good, reviewAt);
+  const easy = srs.reviewCard(base, Rating.Easy, reviewAt);
+  assert.equal(hard.state, State.Review);
+  assert.equal(good.state, State.Review);
+  assert.equal(easy.state, State.Review);
+  assert.ok(hard.stability < good.stability && good.stability < easy.stability,
+    `expected Hard < Good < Easy stability, got ${hard.stability}, ${good.stability}, ${easy.stability}`);
+});
+
+test('Learning state graduates on Good/Easy and relapses on Again', () => {
+  const srs = new FSRS();
+  const learning = srs.reviewCard(srs.createCard(T0), Rating.Good, T0);
+  assert.equal(learning.state, State.Learning);
+  const gradGood = srs.reviewCard(learning, Rating.Good, T0 + DAY);
+  const gradEasy = srs.reviewCard(learning, Rating.Easy, T0 + DAY);
+  const lapsed = srs.reviewCard(learning, Rating.Again, T0 + DAY);
+  assert.equal(gradGood.state, State.Review);
+  assert.equal(gradEasy.state, State.Review);
+  assert.ok(gradEasy.stability > gradGood.stability);
+  assert.equal(lapsed.state, State.Relearning);
+  assert.equal(lapsed.lapses, 1);
+});
+
+test('higher requestRetention produces shorter or equal intervals', () => {
+  const loose = new FSRS({ requestRetention: 0.85 });
+  const strict = new FSRS({ requestRetention: 0.95 });
+  const cLoose = loose.reviewCard(loose.createCard(T0), Rating.Easy, T0);
+  const cStrict = strict.reviewCard(strict.createCard(T0), Rating.Easy, T0);
+  assert.ok((cStrict.due - T0) <= (cLoose.due - T0),
+    'higher target retention must schedule sooner');
+});

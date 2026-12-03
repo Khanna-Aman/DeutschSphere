@@ -1,8 +1,7 @@
 name: JS checks
 
-# Complements validate-data.yml (which guards the data). This guards the
-# JavaScript: a blocking syntax gate on every code change, plus an advisory
-# ESLint pass. Previously, changes under js/ triggered no CI at all.
+# Guards all JavaScript modules with a syntax gate (node --check) and an
+# ESLint gate on every push and pull request.
 on:
   push:
     branches: [main, dev]
@@ -19,29 +18,35 @@ on:
       - ".github/workflows/js-checks.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   syntax:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"
       - name: Syntax check (node --check) on all app modules
-        run: |
-          set -e
-          for f in app.js sw.js js/*.js; do
-            node --check "$f"
-          done
-          echo "All JS modules parsed cleanly."
+        run: npm run check
 
   lint:
     runs-on: ubuntu-latest
-    # Blocking: the baseline is clean (0 errors), so lint errors now fail the
-    # check. Warnings still pass (eslint exits 0 on warnings only).
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"
       - run: npm install

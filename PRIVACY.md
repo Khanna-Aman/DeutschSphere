@@ -1,6 +1,6 @@
 # Privacy Policy — DeutschSphere
 
-_Last updated: 2026-06-30_
+_Last updated: 2026-12-03_
 
 DeutschSphere is a study-focused, **client-side** German vocabulary app. It is designed to keep your data on your device. This policy explains exactly what does and does not leave your browser.
 
@@ -16,8 +16,8 @@ There are **no user accounts, no logins, and no analytics or advertising tracker
 
 ## Network requests
 
-- **App assets** (HTML/CSS/JS, fonts, icons, vocabulary data, images) are served from the app's own origin. Fonts (Inter, Outfit) and icons (FontAwesome) are **self-hosted** — the app does **not** call Google Fonts, Cloudflare, or any third-party CDN at runtime. After the first load, the app works fully offline.
-- **Feedback form (optional, only if you use it):** if you open the in-app feedback form and submit it, your message — and the name/email you choose to type — is sent to **[FormSubmit](https://formsubmit.co)** (a third-party form-relay service), which forwards it to the maintainer by email. This happens **only when you explicitly submit** the form. Do not include sensitive personal information. See FormSubmit's own privacy terms for how they process submissions. Submitting without an email address is supported.
+- **App assets** (HTML/CSS/JS, fonts, icons, vocabulary data, images) are served from the app's own origin. Fonts (Inter, Outfit) and icons (FontAwesome) are **self-hosted**, so the app does **not** call Google Fonts, Cloudflare, or any third-party CDN at runtime. After the first load, the app works fully offline (`connect-src 'self'`).
+- **Feedback modal (optional, only if you use it):** submitting the in-app feedback modal opens a pre-filled **GitHub Issue** draft on `Khanna-Aman/DeutschSphere` in a new browser tab. The app makes zero background network requests and sends nothing until you explicitly choose to publish the issue on GitHub. Tick "Send Anonymously" to omit your name from the draft.
 
 ## Pronunciation & microphone
 
@@ -41,4 +41,4 @@ Material changes to this policy will be reflected in this file with an updated d
 
 ## Contact
 
-Questions about privacy can be sent via the in-app feedback form. (Maintainers: see [`NOTICE`](NOTICE) for attribution and licensing.)
+Questions about privacy can be raised via [GitHub Issues](https://github.com/Khanna-Aman/DeutschSphere/issues). (Maintainers: see [`NOTICE`](NOTICE) for attribution and licensing.)

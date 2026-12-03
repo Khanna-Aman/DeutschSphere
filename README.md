@@ -1,160 +1,103 @@
-<div align="center">
+# DeutschSphere
 
-<a href="https://khanna-aman.github.io/DeutschSphere/">
-  <img src=".github/banner.svg" alt="DeutschSphere — German A1–B1 vocabulary flashcards that remember what you forget" width="100%">
-</a>
+**Offline-first German A1 to B1 lexicon and spaced-repetition studio built with zero runtime dependencies, an FSRS-5 memory scheduler, a local German morphological lemmatizer, and Kölner Phonetik matching.**
 
-<br/>
-
-[![Live Web App](https://img.shields.io/badge/Launch%20App-DeutschSphere-FF007F?style=for-the-badge&logo=google-translate&logoColor=white&labelColor=020617)](https://khanna-aman.github.io/DeutschSphere/)
-[![Deploy Status](https://img.shields.io/badge/Deploy-GitHub%20Pages-00F0FF?style=for-the-badge&logo=github&logoColor=white&labelColor=020617)](https://khanna-aman.github.io/DeutschSphere/)
-
+[![Live Web App](https://img.shields.io/badge/Live%20App-GitHub%20Pages-4f46e5?style=flat-square&logo=githubpages&logoColor=white)](https://khanna-aman.github.io/DeutschSphere/)
 [![Tests](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/tests.yml/badge.svg)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/tests.yml)
-[![Data integrity](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/validate-data.yml/badge.svg)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/validate-data.yml)
-[![Quality (Lighthouse)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/quality.yml/badge.svg)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/quality.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-informational.svg)](LICENSE)
-![PWA offline-ready](https://img.shields.io/badge/PWA-offline--ready-5A0FC8?logo=pwa&logoColor=white)
-![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-success)
+[![JS Checks](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/js-checks.yml/badge.svg)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/js-checks.yml)
+[![Data Integrity](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/validate-data.yml/badge.svg)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/validate-data.yml)
+[![Lighthouse Quality](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/quality.yml/badge.svg)](https://github.com/Khanna-Aman/DeutschSphere/actions/workflows/quality.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](LICENSE)
 
-</div>
+> **Launch directly in your browser (no sign-up, no trackers, works offline after first load):** [khanna-aman.github.io/DeutschSphere](https://khanna-aman.github.io/DeutschSphere/)
 
-**Learn German A1–B1 vocabulary with flashcards that actually remember what you
-forget.** DeutschSphere is a free, offline-first study app built around proven
-spaced repetition — 3,231 curated words with illustrations, audio, quizzes, and a
-pronunciation coach. No ads, no account, no tracking. It runs entirely in your
-browser and works without an internet connection once loaded.
+<p align="center">
+  <img src="docs/assets/study-dark-desktop.png" alt="DeutschSphere Dark Slate-Mesh desktop flashcard view showing der Abflug with WebP illustration, noun gender glow, pronunciation hint, and example sentence" width="100%">
+</p>
 
-### 👉 **[Launch the app →](https://khanna-aman.github.io/DeutschSphere/)**
-
----
-
-## How to use it (60 seconds)
-
-1. **Open the app** — [tap here](https://khanna-aman.github.io/DeutschSphere/). Nothing to install, no sign-up, no cookie banner.
-2. **Pick a level** (A1 / A2 / B1) and start flipping cards. Tap a card (or press `Space`) to reveal the meaning, then say how well you knew it — **Again · Hard · Good · Easy** (or keys `1`–`4`). That's the whole loop.
-3. **Come back tomorrow.** The app quietly schedules each word for the moment you're about to forget it, so you only review what you actually need.
-
-**Optional:** tap **Install** (or your browser's "Add to Home Screen") to use it like a native app, fully offline. Your progress lives only on your device — to move it to another phone or computer, use **Settings → Backup** to copy a Sync Key.
+<table>
+  <tr>
+    <td width="68%" align="center" valign="top">
+      <img src="docs/assets/immersion-weimar-light.png" alt="DeutschSphere Weimar Classic Light theme showing the offline Immersion Lab German NLP tokenizer and gender predictor" width="100%">
+      <br><sub><b>Weimar Classic (Light) + Immersion NLP Lab</b>: client-side German lemmatization and suffix gender extraction</sub>
+    </td>
+    <td width="32%" align="center" valign="top">
+      <img src="docs/assets/study-mobile.png" alt="DeutschSphere 375x812 mobile study card view with illustration, dual-voice audio loop, and bottom navigation" width="240">
+      <br><sub><b>Mobile PWA (375x812)</b>: safe-area layout, gender glow, and offline card loop</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Why DeutschSphere
+## Cognitive & Algorithmic Core
 
-- **🎯 Remembers for you.** A modern spaced-repetition engine (FSRS-inspired, based
-  on the FSRS-5 model) schedules each word for review right before you'd forget it —
-  so you study less and retain more.
-- **🆓 Free, forever.** No subscription, no ads, no paywalled features. It's a gift
-  to learners.
-- **🔒 Private by design.** Your progress never leaves your device. No account, no
-  analytics, no trackers, no cookies.
-- **📶 Works offline.** Install it to your home screen and study on the train, on a
-  plane, anywhere — with zero network dependency.
-- **🎓 Focused, not gamified.** No streaks to guilt you, no XP, no dark patterns —
-  just the fastest path from *new word* to *long-term memory*.
+DeutschSphere separates serious vocabulary retention from gamified streaks. Every subsystem runs locally as native ES modules (`app.js`, `sw.js`, `js/*.js`) with self-hosted fonts, precompiled static CSS, and a strict `connect-src 'self'` Content Security Policy.
+
+- **FSRS-5 Memory Scheduler (`js/fsrs.js`):** Models card **Stability (`S`)**, **Difficulty (`D` in `[1, 10]`)**, and **Retrievability (`R(t, S)`)** across `New`, `Learning`, `Review`, and `Relearning` states, with one-click migration for legacy 5-box Leitner records. Documented simplifications relative to a byte-for-byte FSRS-5 port live transparently in `js/fsrs.js` and [`docs/architecture.md`](docs/architecture.md).
+- **German Morphological Lemmatizer & Suffix Engine (`js/nlp.js`):** Parses pasted German prose via Unicode letter matching (`/[\p{L}\p{M}]+/gu`), resolves irregular and weak verb inflections, reduces feminine `-innen` and regular noun plurals while protecting irregular `-e` singulars (`Käse`, `Straße`, `Ende`), and predicts noun gender from deterministic suffix rules (`-ung`, `-heit`, `-schaft`, `-chen`, `-or`).
+- **Kölner Phonetik & Phonetik-Spiegel (`js/nlp.js`, `js/phonetics.js`):** Encodes German words using Hans Joachim Postel's Cologne Phonetics rules (`Müller -> 657`, `Schmidt -> 862`, `Straße -> 8278`) and scores speech transcripts via symmetric Levenshtein similarity alongside mouth-position guides.
+- **Query Lexicon & Dual-Voice Trainer (`js/search.js`, `js/audio.js`, `js/quiz.js`):** Supports instant structured filtering (`is:noun`, `gender:die`, `srs:due`, `/regex/`), bidirectional quizzes with an umlaut keypad (`ä ö ü ß`), and speed-adjustable (`0.7x` to `1.5x`) German/English audio playback.
 
 ---
 
-## What's inside
+## Verified Engineering Proof
 
-**🧠 Spaced-repetition flashcards.** Every word is scheduled by an FSRS-inspired
-algorithm (based on the FSRS-5 model), which models how your memory of it decays over time. Grade a card with a swipe (or
-`1`–`4` on desktop) and it reappears at the perfect moment. Cards glow by noun
-gender — 🔵 *der*, 🩷 *die*, 🟢 *das* — to build gender intuition as you go.
-
-**🗣️ Pronunciation coach (Phonetik-Spiegel).** Speak into your mic and get a live
-match score against the target word, a waveform of your voice next to a reference,
-and mouth-position guides for tricky sounds like *ä, ö, ü, ch, sch, r*.
-
-**✍️ Quiz Arena.** Test active recall with multiple-choice (DE ↔ EN) and free-text
-spelling challenges, complete with a one-tap umlaut tray (*ä ö ü ß*).
-
-**🔊 Audio trainer.** A continuous, speed-adjustable voice (0.7×–1.5×) loops through
-words, meanings, and example sentences to train your ear.
-
-**🧪 Immersion lab.** Paste any German text and the app instantly identifies words,
-verb lemmas, and noun genders — then lets you turn unfamiliar words into flashcards
-in one tap.
-
-**💾 Portable progress.** Back up or move your entire profile with a copy-paste Sync
-Key or a JSON file. Your data, your control.
-
-**📲 Installable app.** Add DeutschSphere to your home screen on Android, iOS, or
-desktop and it behaves like a native app — fully offline.
+| Dimension | Verified Result | Source / Gate |
+| :--- | :--- | :--- |
+| **Lexicon & Visual Coverage** | **3,231** validated CEFR entries (A1: 722, A2: 584, B1: 1,925); **3,142** mapped card illustrations across 3,149 `.webp` assets (0 broken refs) | `python3 scripts/validate_data.py` |
+| **Original Example Corpus** | **0** verbatim matches across 71,691 fingerprinted 6-word Goethe/telc/Hueber source shingles | `scripts/check_example_originality.py` |
+| **Deterministic Logic & Hygiene Suite** | **35 / 35** Node tests passing (`0` skipped): FSRS-5 invariants, German NLP/Kölner Phonetik, CSP/PII/CI hygiene | `npm test` (`tests/*.test.mjs`) |
+| **Real-Browser Verification** | Playwright Chromium E2E + Dark (`default`), Light (`weimar`), `375x812`, `700x900`, `1280x800` QA (`0` console errors, `0` horizontal overflow) | `python3 tests/smoke_e2e.py` |
+| **Accessibility, SEO & Security** | Lighthouse CI hard gates (a11y 100, SEO 100, best-practices >= 95); zero runtime dependencies; CSP `connect-src 'self'` | `.github/workflows/quality.yml` |
+| **Data Portability & Privacy** | 100% browser-local (`localStorage` + IndexedDB), Base64 Sync Key & JSON backup, zero third-party relays or trackers | [`PRIVACY.md`](PRIVACY.md), [`SECURITY.md`](SECURITY.md) |
 
 ---
 
-## Vocabulary & coverage
+## CEFR Lexicon Breakdown
 
-DeutschSphere covers **3,231 words** across CEFR levels A1–B1, with scope grounded in
-the official Goethe-Institut *Wortlisten*.
+Vocabulary scope references the publicly available Goethe-Institut *Wortlisten* for A1, A2, and B1; all English translations, pronunciation guides, and 3,231 example sentences are original to this repository (see [`NOTICE`](NOTICE) for full asset licensing and non-affiliation terms).
 
-| Level | Words | Illustrations |
-| :--- | :---: | :--- |
-| **A1** — Beginner | 722 | 637 / 722 (88%) |
-| **A2** — Elementary | 584 | 580 / 584 (99.3%) |
-| **B1** — Intermediate | 1,925 | 1,925 / 1,925 (100%) |
-| **Total** | **3,231** | 3,142 (97%) |
-
-> [!NOTE]
-> **An honest word on coverage.** Each entry's German headword, gender, and plural
-> were cross-checked against the official Goethe lists (~99.6% fidelity). That is
-> **not** the same as covering those lists in full. **B1 is under active
-> development:** measured against the official (cumulative) Goethe B1 *Wortliste*,
-> the deck currently covers about **99%** of its noun headwords — the alphabetical
-> section, thematic groups, feminine job-title forms (e.g. *Kellnerin*), Austrian/
-> Swiss regional variants (*Brötli, Marille, Perron*) and common abbreviations
-> (*PC, TV, WG*) are all in now. The last ~1% are a few Swiss-only political terms
-> and multi-word entries. **Every B1 entry is now illustrated (100%)**; A1/A2 illustration
-> stands at 88% / 99%. We'd rather tell you exactly where we stand than round up.
-
-**Where the content comes from.** Word *scope* references the publicly available
-Goethe-Institut *Wortlisten* (A1/A2/B1). English translations and pronunciation hints
-are original to this project. **Every example sentence is 100% original**, written
-for DeutschSphere — an automated check confirms zero verbatim matches against the
-source lists, and an offline grammar pass reviews them. Illustrations were generated
-with Google Imagen 3 (A1/A2 and the original B1 set) and the Apache-2.0 FLUX.1-schnell
-model (the rest of B1, plus one regenerated A2 image), as compact WebP (median ~9 KB) for
-fast offline loading — see [NOTICE](NOTICE) for per-source licensing.
+| CEFR Level | Entries | Illustrated Cards | Coverage |
+| :--- | ---: | ---: | ---: |
+| **A1** (Anfänger) | 722 | 637 / 722 | 88.2% |
+| **A2** (Grundlagen) | 584 | 580 / 584 | 99.3% |
+| **B1** (Fortgeschritten) | 1,925 | 1,925 / 1,925 | 100.0% |
+| **Total** | **3,231** | **3,142 / 3,231** | **97.2%** |
 
 ---
 
-## Keyboard shortcuts
+## Run & Verify Locally
 
-| Key | Action | Key | Action |
-| :---: | :--- | :---: | :--- |
-| `Space` | Flip card / open details | `V` | Play word audio |
-| `→` / `↓` | Next card | `A` | Toggle auto-play audio |
-| `←` / `↑` | Previous card | `B` | Toggle illustrations |
-| `1`–`4` | Grade recall (FSRS) | `E` | Toggle example sentences |
-| `L` | Toggle learned | `F` | Fast-read mode |
-| `S` | Shuffle deck | `H` | Hide learned cards |
-| `Esc` | Close panels / exit quiz | `?` | Show all shortcuts |
+Because DeutschSphere uses native ES modules with zero build step required at runtime, serve the repository root over HTTP:
 
----
+```bash
+# 1. Start a local static server and open http://localhost:8080
+python3 -m http.server 8080
 
-## Your data & privacy
+# 2. Run deterministic FSRS-5, German NLP, and repository hygiene tests (Node 20+)
+npm test
 
-All of your learning data — progress, settings, review history — stays in your
-browser (`localStorage` + IndexedDB). There are **no accounts, no analytics, no
-trackers, and no cookies**, and fonts and icons are self-hosted, so the app makes no
-third-party requests as you study. The only optional outbound request is the feedback
-form, which is sent only when you choose to submit it. Full details in
-[PRIVACY.md](PRIVACY.md).
+# 3. Verify JS syntax across all 18 modules
+npm run check
 
----
+# 4. Run dataset schema, image reference, and originality fingerprint gates
+python3 scripts/validate_data.py
+python3 scripts/check_example_originality.py --fingerprint scripts/originality_fingerprint.json
 
-## About
+# 5. Optional: run headless Chromium boot, IndexedDB, and FSRS-5 ESM smoke test
+python3 tests/smoke_e2e.py
+```
 
-DeutschSphere is an independent, unofficial study tool. It is **not affiliated with,
-endorsed by, or certified by the Goethe-Institut** or any examination body;
-curriculum references are descriptive only. Source code is released under the
-[MIT license](LICENSE); third-party content (vocabulary references, illustrations,
-fonts) carries its own terms, documented in [NOTICE](NOTICE).
+### Keyboard Shortcuts
+
+`Space` flip card | `1` to `4` grade recall (Again, Hard, Good, Easy) | `ArrowLeft` / `ArrowRight` navigate deck | `V` play word audio | `A` autoplay | `B` toggle illustrations | `E` toggle examples | `S` shuffle | `?` shortcuts help.
 
 ---
 
-## For developers
+## Documentation & Licensing
 
-DeutschSphere is a zero-dependency vanilla-JS PWA — the source you see is what runs.
-- **Build, run & architecture:** [DEVELOPMENT.md](DEVELOPMENT.md)
-- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **System & Algorithm Specs:** [`docs/architecture.md`](docs/architecture.md) (FSRS-5 state flow, German NLP + Kölner Phonetik pipeline, offline PWA cache architecture)
+- **Developer Guide & Contributing:** [`DEVELOPMENT.md`](DEVELOPMENT.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Privacy, Security & Attributions:** [`PRIVACY.md`](PRIVACY.md) · [`SECURITY.md`](SECURITY.md) · [`NOTICE`](NOTICE)
+- **License:** Source code is released under the [MIT License](LICENSE). Third-party assets and dataset attributions are documented in [`NOTICE`](NOTICE). DeutschSphere is an independent study tool and is not affiliated with or endorsed by the Goethe-Institut.

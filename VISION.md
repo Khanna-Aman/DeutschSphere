@@ -28,7 +28,7 @@ DeutschSphere is designed to maximize vocabulary acquisition through distraction
 | **Zero-Touch PWA Updates** | **Active** | Automated Service Worker update propagation with client `controllerchange` auto-reload. |
 | **100% Offline PWA & Installation** | **Active** | In-app download button & native manifest for standalone home-screen installation with zero server dependency. |
 | **Sync & Backup** | **Active** | Local IndexedDB profile backup/restore via a copy/paste Base64 Sync Key (a portable encoding, not encryption) or a raw JSON file. |
-| **Developer Feedback Form** | **Active** | Zero-cost serverless FormSubmit integration sending user feedback direct to developer email. |
+| **Developer Feedback Modal** | **Active** | Zero-relay client-side flow opening a pre-filled GitHub Issue draft in a new tab (strictly `connect-src 'self'`). |
 | **Adaptive Layout & Safe-Area** | **Active** | Responsive single-column card view on all screens with Android navigation bar safe-area insets. |
 | **Card View Preferences** | **Active** | Persistent settings drawer toggles for Fast Read, Autoplay, Illustrations, and Example Sentences. |
 | **Visual Assets** | **Active** | Compact WebP visual aids (median ~9KB, most under ~16KB): A1 (637/722, 88%), A2 (580/584, ~99%), and **B1 (1,925/1,925, 100%)** — every B1 entry illustrated; all 3,142 images manually eyes-on reviewed. |
